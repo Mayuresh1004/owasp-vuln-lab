@@ -1,0 +1,8 @@
+node_modules/
+client/dist/
+server/lab.db
+server/lab.db-wal
+server/lab.db-shm
+server/events.log
+.DS_Store
+npm-debug.log*

@@ -1,0 +1,21 @@
+{
+  "name": "owasp-vuln-lab",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Deliberately vulnerable full-stack lab (React + Node/Express) covering the OWASP Top 10 (2021). Intended as a test target for security scanners (e.g. AMAAS).",
+  "workspaces": [
+    "server",
+    "client"
+  ],
+  "scripts": {
+    "dev": "concurrently -n server,client -c blue,green \"npm:dev:server\" \"npm:dev:client\"",
+    "dev:server": "npm --workspace server run dev",
+    "dev:client": "npm --workspace client run dev",
+    "build": "npm --workspace client run build",
+    "start": "npm --workspace server run start",
+    "seed": "npm --workspace server run seed"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.0"
+  }
+}
