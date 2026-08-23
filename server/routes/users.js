@@ -46,9 +46,10 @@ router.get('/profile/:id', (req, res) => {
 // A03: SQL Injection. The query is built by concatenating user input.
 router.get('/products/search', (req, res) => {
   const q = req.query.q || '';
-  const sql = `SELECT id, name, description, price FROM products WHERE name LIKE '%${q}%' OR description LIKE '%${q}%'`;
+  const sql = 'SELECT id, name, description, price FROM products WHERE name LIKE ? OR description LIKE ?';
   try {
-    const rows = db.prepare(sql).all();
+    const searchTerm = `%${q}%`;
+    const rows = db.prepare(sql).all(searchTerm, searchTerm);
     res.json(rows);
   } catch (e) {
     // A05: raw DB error bubbled to client (see error handler).
