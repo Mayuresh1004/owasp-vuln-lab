@@ -13,13 +13,7 @@ const router = express.Router();
 
 // A05: sensitive configuration / secrets disclosure.
 router.get('/debug/config', (req, res) => {
-  res.json({
-    debug: DEBUG,
-    jwtSecret: JWT_SECRET,
-    dbPath: DB_PATH,
-    defaultAdmin: { username: 'admin', password: 'admin123' },
-    nodeEnv: process.env.NODE_ENV || 'development',
-  });
+  res.status(403).json({ error: 'Access denied' });
 });
 
 // A05: an unauthenticated "admin console" page that should never be public.
