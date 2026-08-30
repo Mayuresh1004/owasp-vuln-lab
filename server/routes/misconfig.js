@@ -13,11 +13,11 @@ const router = express.Router();
 
 // A05: sensitive configuration / secrets disclosure.
 router.get('/debug/config', (req, res) => {
+  if (!DEBUG || process.env.NODE_ENV === 'production') {
+    return res.status(404).json({ error: 'Not Found' });
+  }
   res.json({
     debug: DEBUG,
-    jwtSecret: JWT_SECRET,
-    dbPath: DB_PATH,
-    defaultAdmin: { username: 'admin', password: 'admin123' },
     nodeEnv: process.env.NODE_ENV || 'development',
   });
 });
